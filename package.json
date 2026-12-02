@@ -1,0 +1,1 @@
+{"name":"hm-logistica-inversa-mejorado","version":"2.1.0","private":true,"type":"module","scripts":{"test":"node --test tests/model.test.mjs","offline":"node prepare-offline.mjs"},"dependencies":{"three":"0.170.0"}}
