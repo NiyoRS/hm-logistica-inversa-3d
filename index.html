@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f5f3ef" />
+  <title>H&M · Logística inversa textil</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <div id="scene" aria-label="Recorrido 3D por una tienda y una planta de clasificación textil"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="H y M"><span>H&amp;M</span><i>circular route</i></a>
+      <div class="heading"><span class="eyebrow">LOGÍSTICA INVERSA · MODA CIRCULAR</span><h1>Una prenda, otra oportunidad</h1></div>
+      <button id="soundlessHelp" class="iconButton" title="Ver controles" aria-label="Ver controles">?</button>
+    </header>
+    <div class="locationPill"><span class="liveDot"></span><span id="locationName">TIENDA H&amp;M</span><span class="divider">/</span><span id="stepName">01 · ENTREGA</span></div>
+    <section class="infoCard" id="infoCard" aria-live="polite">
+      <button id="closeInfo" class="closeInfo" aria-label="Cerrar información">×</button>
+      <span id="cardKicker" class="eyebrow">PUNTO DE RECOGIDA</span>
+      <h2 id="cardTitle">Entrega tres tipos de ropa</h2>
+      <p id="cardText">Toma las prendas de muestra —en buen estado, reparable y deteriorada— y deposita las tres en el contenedor verde. El camión partirá cuando completes la entrega.</p>
+      <div id="cardMetric" class="metric"></div>
+      <button id="flowAction" class="flowAction">Depositar ropa</button>
+      <div id="sortChoices" class="sortChoices hidden" aria-label="Clasificar prenda">
+        <span>Clasifica la siguiente prenda:</span>
+        <button data-sort="resale">En caja 63 % · Reventa</button>
+        <button data-sort="reuse">En caja 24 % · Reutilización</button>
+        <button data-sort="recycle">En caja 3 % · Reciclaje textil</button>
+      </div>
+    </section>
+    <nav class="stages" aria-label="Etapas del recorrido">
+      <button class="stage active" data-stage="store"><span>01</span><b>Entrega</b></button>
+      <span class="stageLine"></span>
+      <button class="stage" data-stage="acopio"><span>02</span><b>Acopio</b></button>
+      <span class="stageLine"></span>
+      <button class="stage" data-stage="transport"><span>03</span><b>Traslado</b></button>
+      <span class="stageLine"></span>
+      <button class="stage" data-stage="sort"><span>04</span><b>Clasificación</b></button>
+      <span class="stageLine"></span>
+      <button class="stage" data-stage="routes"><span>05</span><b>Destinos</b></button>
+    </nav>
+    <div class="controlsHint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>moverse / conducir</span><i></i><kbd>E</kbd><span>interactuar</span><i></i><span>mouse: mirar</span><i></i><kbd>ESC</kbd><span>liberar cursor</span></div>
+    <button id="enterButton" class="enterButton"><span class="play">▶</span> Entrar al recorrido</button>
+    <div class="topRightActions">
+      <button id="sourceButton" class="smallButton">Fuentes</button>
+      <button id="resetButton" class="smallButton">Volver al inicio</button>
+    </div>
+    <div id="sourcesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle">
+      <div class="modalCard">
+        <button id="closeSources" class="closeInfo" aria-label="Cerrar fuentes">×</button>
+        <span class="eyebrow">CONSULTA</span><h2 id="sourcesTitle">Fuentes de la presentación</h2>
+        <p>La imagen compartida resume el proceso y muestra tres destinos generales. Los datos mostrados en las tarjetas se actualizaron con la página pública de H&amp;M sobre recogida de prendas, que reporta sus resultados de clasificación de 2025.</p>
+        <ul>
+          <li><a href="https://www2.hm.com/es_es/sustainability-hm/services/garment-collecting.html" target="_blank" rel="noreferrer">H&amp;M: Recogida de prendas y clasificación</a></li>
+          <li><a href="https://www.youtube.com/watch?v=AccPE8tXmQM" target="_blank" rel="noreferrer">Video compartido por la estudiante</a></li>
+        </ul>
+        <p class="sourceNote">La presentación es una maqueta educativa simplificada: no representa una planta real de H&amp;M ni asegura que todas las prendas sigan exactamente la misma ruta.</p>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <noscript>Esta presentación necesita JavaScript para mostrar la escena 3D.</noscript>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
