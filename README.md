@@ -1,4 +1,4 @@
-# H&M · Simulador 3D de logística inversa textil
+# H&M · Simulador 3D de logística inversa textil H.
 
 Versión 2.1, elaborada a partir del proyecto original. Conserva la tienda, camión, planta, cinta y operarios, con nuevas funciones de inspección y trazabilidad. No incorpora dashboard de KPIs ni planes de contingencia.
 
